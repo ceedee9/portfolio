@@ -12,7 +12,7 @@
       content="Carlo De los Reyes, full-stack developer, web developer, React, Express, PHP, FastAPI, PostgreSQL, portfolio"
     />
     <meta name="author" content="Carlo De los Reyes" />
-    <meta name="theme-color" content="#07070e" />
+    <meta name="theme-color" content="#0d0e1a" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Carlo De los Reyes — Full-Stack Developer Portfolio" />
     <meta
@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link rel="preload" as="image" href="images/logo1.png" />
@@ -32,10 +32,10 @@
     <style>
       /* ===== CSS VARIABLES ===== */
       :root {
-        --bg: #07070e;
-        --surface: #0c0c18;
-        --card: #101020;
-        --card-hover: #141428;
+        --bg: #0d0e1a;
+        --surface: #141528;
+        --card: #191a31;
+        --card-hover: #20223d;
         --border: #1a1a30;
         --border-hi: #252545;
         --blue: #5b8dee;
@@ -43,8 +43,8 @@
         --blue-dim: rgba(91, 141, 238, 0.12);
         --blue-glow: rgba(91, 141, 238, 0.28);
         --text: #dde2f0;
-        --text-muted: #7a829a;
-        --text-dim: #3e4458;
+        --text-muted: #a3a9c2;
+        --text-dim: #868da6;
         --green: #4ade80;
         --r: 12px;
         --r-sm: 6px;
@@ -77,7 +77,7 @@
       .skip-link {
         background: var(--blue);
         border-radius: 0 0 var(--r-sm) 0;
-        color: #fff;
+        color: var(--bg);
         left: 0;
         padding: 0.65rem 1rem;
         position: fixed;
@@ -123,7 +123,7 @@
       }
 
       nav.scrolled {
-        background: rgba(7, 7, 14, 0.88);
+        background: rgba(13, 14, 26, 0.88);
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
         border-bottom: 1px solid var(--border);
@@ -211,7 +211,7 @@
         left: 0;
         right: 0;
         bottom: 0;
-        background: rgba(7, 7, 14, 0.97);
+        background: rgba(13, 14, 26, 0.97);
         z-index: 200;
         flex-direction: column;
         align-items: center;
@@ -222,9 +222,9 @@
         display: flex;
       }
       .mobile-nav a {
-        font-family: "Syne", sans-serif;
+        font-family: "Exo 2", sans-serif;
         font-size: 2rem;
-        font-weight: 700;
+        font-weight: 300;
         color: var(--text);
         text-decoration: none;
         letter-spacing: -0.03em;
@@ -262,12 +262,28 @@
       }
 
       h2.section-title {
-        font-family: "Syne", sans-serif;
+        font-family: "Exo 2", sans-serif;
         font-size: clamp(1.9rem, 4vw, 2.75rem);
-        font-weight: 700;
+        font-weight: 300;
         letter-spacing: -0.03em;
         line-height: 1.15;
         margin-bottom: 0.9rem;
+      }
+      h2.section-title::after,
+      h2.contact-title::after {
+        content: "";
+        display: block;
+        width: 3rem;
+        height: 1px;
+        margin-top: 0.75rem;
+        background: var(--blue);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.7s ease;
+      }
+      h2.section-title.visible::after,
+      h2.contact-title.visible::after {
+        transform: scaleX(1);
       }
 
       .section-sub {
@@ -324,9 +340,9 @@
       }
 
       h1.hero-name {
-        font-family: "Syne", sans-serif;
+        font-family: "Exo 2", sans-serif;
         font-size: clamp(2rem, 7vw, 4.5rem);
-        font-weight: 800;
+        font-weight: 300;
         letter-spacing: -0.045em;
         line-height: 0.92;
         margin-bottom: 1.5rem;
@@ -356,7 +372,7 @@
       }
       .hero-stack span:not(:last-child)::after {
         content: "/";
-        color: var(--border-hi);
+        color: var(--text-dim);
         margin-left: 0.8rem;
       }
 
@@ -382,7 +398,7 @@
       }
       .btn-primary {
         background: var(--blue);
-        color: #fff;
+        color: var(--bg);
       }
       .btn-primary:hover {
         background: var(--blue-bright);
@@ -603,7 +619,7 @@
         position: absolute;
         top: 0.9rem;
         right: 0.9rem;
-        background: rgba(74, 222, 128, 0.14);
+        background: var(--surface);
         border: 1px solid rgba(74, 222, 128, 0.28);
         color: var(--green);
         font-size: 0.63rem;
@@ -622,9 +638,9 @@
         flex-direction: column;
       }
       .proj-title {
-        font-family: "Syne", sans-serif;
+        font-family: "Exo 2", sans-serif;
         font-size: 1.1rem;
-        font-weight: 700;
+        font-weight: 300;
         letter-spacing: -0.02em;
         margin-bottom: 0.45rem;
       }
@@ -765,9 +781,9 @@
         top: 50%;
         transform: translateY(-50%);
         z-index: 4;
-        background: rgba(7, 7, 14, 0.7);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        color: rgba(255, 255, 255, 0.88);
+        background: var(--surface);
+        border: 1px solid var(--border-hi);
+        color: var(--text);
         width: 30px;
         height: 30px;
         border-radius: 50%;
@@ -778,7 +794,8 @@
         opacity: 0;
         transition:
           opacity 0.2s,
-          background 0.2s;
+          background 0.2s,
+          color 0.2s;
         font-size: 1.1rem;
         padding: 0;
         line-height: 1;
@@ -790,7 +807,8 @@
         opacity: 1;
       }
       .slide-btn:hover {
-        background: rgba(91, 141, 238, 0.6);
+        background: var(--blue);
+        color: var(--bg);
       }
       .slide-prev {
         left: 0.65rem;
@@ -860,7 +878,6 @@
         flex-shrink: 0;
       }
       .proj-link.disabled {
-        opacity: 0.35;
         pointer-events: none;
       }
 
@@ -919,9 +936,9 @@
       }
 
       .cert-name {
-        font-family: "Syne", sans-serif;
+        font-family: "Exo 2", sans-serif;
         font-size: 0.88rem;
-        font-weight: 600;
+        font-weight: 300;
         letter-spacing: -0.01em;
         line-height: 1.35;
       }
@@ -1034,9 +1051,9 @@
       }
 
       .contact-title {
-        font-family: "Syne", sans-serif;
+        font-family: "Exo 2", sans-serif;
         font-size: clamp(1.75rem, 4vw, 2.4rem);
-        font-weight: 700;
+        font-weight: 300;
         letter-spacing: -0.03em;
         margin-bottom: 0.65rem;
       }
@@ -2390,7 +2407,7 @@
       );
 
       document
-        .querySelectorAll(".fade-up, .stagger")
+        .querySelectorAll(".fade-up, .stagger, .section-title, .contact-title")
         .forEach((el) => fadeObs.observe(el));
 
       // --- Mobile nav ---
