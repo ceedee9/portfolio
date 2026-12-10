@@ -325,9 +325,9 @@
       .hero-signature {
         position: absolute;
         z-index: 0;
-        top: 50%;
-        right: -4.5rem;
-        width: clamp(24rem, 42vw, 39rem);
+        top: calc(50% + 2.5rem);
+        right: -3rem;
+        width: clamp(20rem, 39vw, 37rem);
         height: auto;
         opacity: 0.32;
         pointer-events: none;
@@ -1215,9 +1215,11 @@
       /* ===== RESPONSIVE ===== */
       @media (max-width: 800px) {
         .hero-signature {
-          right: -2rem;
+          left: 50%;
+          right: auto;
           width: min(92vw, 30rem);
           opacity: 0.12;
+          transform: translate(-50%, -50%);
         }
 
         nav {
