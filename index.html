@@ -290,8 +290,8 @@
         padding-top: 9rem;
         padding-bottom: 5rem;
         max-width: none;
-        padding-left: max(2rem, calc((100vw - 1100px) / 2));
-        padding-right: max(2rem, calc((100vw - 1100px) / 2));
+        padding-left: max(2rem, calc((100vw - 1100px) / 2 + 2rem));
+        padding-right: max(2rem, calc((100vw - 1100px) / 2 + 2rem));
         position: relative;
       }
 
@@ -1013,6 +1013,10 @@
         overflow: hidden;
         display: flex;
         flex-direction: column;
+        width: 100%;
+        color: inherit;
+        font: inherit;
+        text-align: left;
         cursor: pointer;
         transition:
           border-color 0.2s,
@@ -1291,56 +1295,52 @@
       }
 
       .stagger > * {
+        opacity: 1;
+        transform: none;
+      }
+      .stagger:not(.visible) > * {
         opacity: 0;
         transform: translateY(20px);
-        transition:
-          opacity 0.5s ease,
-          transform 0.5s ease;
+      }
+      .stagger.visible > * {
+        animation: stagger-in 0.5s ease backwards;
       }
       .stagger.visible > *:nth-child(1) {
-        opacity: 1;
-        transform: none;
-        transition-delay: 0.04s;
+        animation-delay: 0.04s;
       }
       .stagger.visible > *:nth-child(2) {
-        opacity: 1;
-        transform: none;
-        transition-delay: 0.1s;
+        animation-delay: 0.1s;
       }
       .stagger.visible > *:nth-child(3) {
-        opacity: 1;
-        transform: none;
-        transition-delay: 0.16s;
+        animation-delay: 0.16s;
       }
       .stagger.visible > *:nth-child(4) {
-        opacity: 1;
-        transform: none;
-        transition-delay: 0.22s;
+        animation-delay: 0.22s;
       }
       .stagger.visible > *:nth-child(5) {
-        opacity: 1;
-        transform: none;
-        transition-delay: 0.28s;
+        animation-delay: 0.28s;
       }
       .stagger.visible > *:nth-child(6) {
-        opacity: 1;
-        transform: none;
-        transition-delay: 0.34s;
+        animation-delay: 0.34s;
       }
       .stagger.visible > *:nth-child(7) {
-        opacity: 1;
-        transform: none;
-        transition-delay: 0.4s;
+        animation-delay: 0.4s;
       }
       .stagger.visible > *:nth-child(8) {
-        opacity: 1;
-        transform: none;
-        transition-delay: 0.46s;
+        animation-delay: 0.46s;
       }
       .stagger.visible > *:nth-child(9) {
-        opacity: 1;
-        transform: none;
-        transition-delay: 0.52s;
+        animation-delay: 0.52s;
+      }
+      @keyframes stagger-in {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
       }
 
       /* ===== RESPONSIVE ===== */
@@ -1398,7 +1398,6 @@
           padding: 1.5rem;
         }
         .resume-preview {
-          flex-direction: column;
           width: 100%;
         }
         .resume-actions {
@@ -1413,6 +1412,10 @@
 
       @media (max-width: 480px) {
         section {
+          padding-left: 1.25rem;
+          padding-right: 1.25rem;
+        }
+        #hero {
           padding-left: 1.25rem;
           padding-right: 1.25rem;
         }
@@ -2438,114 +2441,142 @@
         Online courses and certifications I've earned — and am still adding to.
       </p>
       <div class="certs-grid stagger">
-        <div class="cert-card" data-cert="images/certificate-1.jpg">
-          <div class="cert-thumb">
+        <button
+          type="button"
+          class="cert-card"
+          data-cert="images/certificate-1.jpg"
+        >
+          <span class="cert-thumb">
             <img
               src="images/certificate-1.jpg"
               alt="Getting Started with Generative AI"
               loading="lazy"
             />
-          </div>
-          <div class="cert-info">
-            <div class="cert-name">Getting Started with Generative AI</div>
-            <div class="cert-issuer">IBM SkillsBuild</div>
-            <div class="cert-year">2026</div>
-          </div>
-        </div>
+          </span>
+          <span class="cert-info">
+            <span class="cert-name">Getting Started with Generative AI</span>
+            <span class="cert-issuer">IBM SkillsBuild</span>
+            <span class="cert-year">2026</span>
+          </span>
+        </button>
 
-        <div class="cert-card" data-cert="images/certificate-2.jpg">
-          <div class="cert-thumb">
+        <button
+          type="button"
+          class="cert-card"
+          data-cert="images/certificate-2.jpg"
+        >
+          <span class="cert-thumb">
             <img
               src="images/certificate-2.jpg"
               alt="Cybersecurity Fundamentals"
               loading="lazy"
             />
-          </div>
-          <div class="cert-info">
-            <div class="cert-name">Cybersecurity Fundamentals</div>
-            <div class="cert-issuer">IBM SkillsBuild</div>
-            <div class="cert-year">2026</div>
-          </div>
-        </div>
+          </span>
+          <span class="cert-info">
+            <span class="cert-name">Cybersecurity Fundamentals</span>
+            <span class="cert-issuer">IBM SkillsBuild</span>
+            <span class="cert-year">2026</span>
+          </span>
+        </button>
 
-        <div class="cert-card" data-cert="images/certificate-3.jpg">
-          <div class="cert-thumb">
+        <button
+          type="button"
+          class="cert-card"
+          data-cert="images/certificate-3.jpg"
+        >
+          <span class="cert-thumb">
             <img
               src="images/certificate-3.jpg"
               alt="Google Analytics for Beginners"
               loading="lazy"
             />
-          </div>
-          <div class="cert-info">
-            <div class="cert-name">Google Analytics for Beginners</div>
-            <div class="cert-issuer">Google Analytics Academy</div>
-            <div class="cert-year">2026</div>
-          </div>
-        </div>
+          </span>
+          <span class="cert-info">
+            <span class="cert-name">Google Analytics for Beginners</span>
+            <span class="cert-issuer">Google Analytics Academy</span>
+            <span class="cert-year">2026</span>
+          </span>
+        </button>
 
-        <div class="cert-card" data-cert="images/certificate-4.jpg">
-          <div class="cert-thumb">
+        <button
+          type="button"
+          class="cert-card"
+          data-cert="images/certificate-4.jpg"
+        >
+          <span class="cert-thumb">
             <img
               src="images/certificate-4.jpg"
               alt="Networking Devices and Basic Configuration"
               loading="lazy"
             />
-          </div>
-          <div class="cert-info">
-            <div class="cert-name">
+          </span>
+          <span class="cert-info">
+            <span class="cert-name">
               Networking Devices and Basic Configuration
-            </div>
-            <div class="cert-issuer">Cisco Networking Academy</div>
-            <div class="cert-year">2025</div>
-          </div>
-        </div>
+            </span>
+            <span class="cert-issuer">Cisco Networking Academy</span>
+            <span class="cert-year">2025</span>
+          </span>
+        </button>
 
-        <div class="cert-card" data-cert="images/certificate-5.jpg">
-          <div class="cert-thumb">
+        <button
+          type="button"
+          class="cert-card"
+          data-cert="images/certificate-5.jpg"
+        >
+          <span class="cert-thumb">
             <img
               src="images/certificate-5.jpg"
               alt="Networking Basics"
               loading="lazy"
             />
-          </div>
-          <div class="cert-info">
-            <div class="cert-name">Networking Basics</div>
-            <div class="cert-issuer">Cisco Networking Academy</div>
-            <div class="cert-year">2025</div>
-          </div>
-        </div>
+          </span>
+          <span class="cert-info">
+            <span class="cert-name">Networking Basics</span>
+            <span class="cert-issuer">Cisco Networking Academy</span>
+            <span class="cert-year">2025</span>
+          </span>
+        </button>
 
-        <div class="cert-card" data-cert="images/certificate-6.jpg">
-          <div class="cert-thumb">
+        <button
+          type="button"
+          class="cert-card"
+          data-cert="images/certificate-6.jpg"
+        >
+          <span class="cert-thumb">
             <img
               src="images/certificate-6.jpg"
               alt="Network Support and Security"
               loading="lazy"
             />
-          </div>
-          <div class="cert-info">
-            <div class="cert-name">Network Support and Security</div>
-            <div class="cert-issuer">Cisco Networking Academy</div>
-            <div class="cert-year">2025</div>
-          </div>
-        </div>
+          </span>
+          <span class="cert-info">
+            <span class="cert-name">Network Support and Security</span>
+            <span class="cert-issuer">Cisco Networking Academy</span>
+            <span class="cert-year">2025</span>
+          </span>
+        </button>
 
-        <div class="cert-card" data-cert="images/certificate-7.jpg">
-          <div class="cert-thumb">
+        <button
+          type="button"
+          class="cert-card"
+          data-cert="images/certificate-7.jpg"
+        >
+          <span class="cert-thumb">
             <img
               src="images/certificate-7.jpg"
               alt="Network Addressing and Basic Troubleshooting"
               loading="lazy"
             />
-          </div>
-          <div class="cert-info">
-            <div class="cert-name">
+          </span>
+          <span class="cert-info">
+            <span class="cert-name">
               Network Addressing and Basic Troubleshooting
-            </div>
-            <div class="cert-issuer">Cisco Networking Academy</div>
-            <div class="cert-year">2025</div>
-          </div>
-        </div>
+            </span>
+            <span class="cert-issuer">Cisco Networking Academy</span>
+            <span class="cert-year">2025</span>
+          </span>
+        </button>
         <div class="cert-card upcoming">
           <div class="cert-upcoming-thumb">
             <div class="cert-upcoming-icon">+</div>
@@ -2597,10 +2628,12 @@
             <line x1="16" y1="17" x2="8" y2="17" />
             <polyline points="10 9 9 9 8 9" />
           </svg>
-          <div class="resume-name">DelosReyes_Carlo_Resume.pdf</div>
-          <div class="resume-meta">
-            BS Information Technology &nbsp;·&nbsp; Pamantasan ng Lungsod ng
-            Valenzuela
+          <div class="resume-details">
+            <div class="resume-name">DelosReyes_Carlo_Resume.pdf</div>
+            <div class="resume-meta">
+              BS Information Technology &nbsp;·&nbsp; Pamantasan ng Lungsod ng
+              Valenzuela
+            </div>
           </div>
         </div>
         <div class="resume-actions">
@@ -2728,6 +2761,10 @@
         (entries) => {
           entries.forEach((e) => {
             if (e.isIntersecting) {
+              if (e.target.id === "hero") {
+                navAs.forEach((a) => a.classList.remove("active"));
+                return;
+              }
               navAs.forEach((a) => {
                 a.classList.toggle(
                   "active",
@@ -2737,7 +2774,7 @@
             }
           });
         },
-        { threshold: 0.45 },
+        { rootMargin: "-45% 0px -50% 0px", threshold: 0 },
       );
 
       sections.forEach((s) => sectionObs.observe(s));
@@ -2946,7 +2983,9 @@
       certModalClose.addEventListener("click", closeCertModal);
       certModalBackdrop.addEventListener("click", closeCertModal);
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeCertModal();
+        if (e.key === "Escape" && certModal.classList.contains("open")) {
+          closeCertModal();
+        }
       });
     </script>
   </body>
