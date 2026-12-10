@@ -621,34 +621,23 @@
         box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
       }
       .project-card.project-featured {
-        gap: 1.25rem;
-        padding: clamp(1.25rem, 3vw, 2rem);
+        gap: 24px;
+        margin-bottom: 24px;
+        padding: 40px;
         border-color: rgba(91, 141, 238, 0.45);
-      }
-      .project-featured-header {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 1.5rem;
       }
       .project-featured .proj-title {
         font-size: clamp(1.5rem, 3vw, 2.1rem);
         margin-bottom: 0.65rem;
       }
       .project-featured .proj-desc {
-        max-width: 760px;
         margin-bottom: 0;
       }
-      .project-status {
-        flex: 0 0 auto;
-        border: 1px solid rgba(74, 222, 128, 0.28);
-        border-radius: 100px;
-        color: var(--green);
-        font-family: "JetBrains Mono", monospace;
-        font-size: 0.63rem;
-        letter-spacing: 0.08em;
-        padding: 0.22rem 0.6rem;
-        text-transform: uppercase;
+      .idetect-disclaimer {
+        color: var(--text-dim);
+        font-size: 0.75rem;
+        line-height: 1.5;
+        margin-top: 0.65rem;
       }
 
       .proj-img {
@@ -735,97 +724,136 @@
         font-size: 0.72rem;
         line-height: 1.45;
       }
-      .project-facts {
+      .idetect-block {
+        min-width: 0;
+        width: 100%;
+      }
+      .idetect-block-title {
+        font-family: "Exo 2", sans-serif;
+        font-size: 1.2rem;
+        font-weight: 300;
+        margin-bottom: 1rem;
+      }
+      .idetect-facts {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.8rem;
+        gap: 24px;
       }
-      .project-detail-panel {
+      .idetect-fact {
         background: var(--surface);
         border: 1px solid var(--border);
         border-radius: var(--r-sm);
         min-width: 0;
-        padding: 1rem;
+        padding: 1.25rem;
       }
-      .project-panel-title {
+      .idetect-fact h4 {
         font-family: "Exo 2", sans-serif;
         font-size: 1rem;
         font-weight: 300;
         margin-bottom: 0.6rem;
       }
-      .project-detail-panel p {
+      .idetect-fact p,
+      .idetect-mobile-copy {
         color: var(--text-muted);
         font-size: 0.82rem;
         line-height: 1.55;
         margin: 0;
       }
-      .project-featured-panels {
+      .idetect-gallery {
         display: grid;
-        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-        gap: 0.8rem;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
       }
-      .project-screens {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.7rem;
+      .idetect-gallery figure {
+        min-width: 0;
       }
-      .project-screen {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: var(--r-sm);
-        margin: 0;
-        overflow: hidden;
+      .idetect-web-landing {
+        margin-bottom: 24px;
       }
-      .project-screen img {
-        display: block;
-        width: 100%;
-        aspect-ratio: 16 / 10;
-        object-fit: cover;
-        object-position: top;
-      }
-      .project-screen figcaption {
-        color: var(--text-dim);
-        font-size: 0.7rem;
-        padding: 0.5rem 0.65rem;
-      }
-      .architecture {
+      .idetect-image-button {
         background: var(--surface);
         border: 1px solid var(--border);
         border-radius: var(--r-sm);
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0.45rem;
-        padding: 0.75rem;
+        cursor: zoom-in;
+        display: block;
+        overflow: hidden;
+        padding: 0;
+        width: 100%;
       }
-      .architecture-layer,
-      .architecture-services {
-        display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 0.45rem;
+      .idetect-image-button img {
+        display: block;
+        height: auto;
+        object-fit: contain;
+        width: 100%;
       }
-      .architecture-node {
-        background: var(--card);
-        border: 1px solid var(--border-hi);
-        border-radius: 4px;
+      .idetect-gallery figcaption {
         color: var(--text-muted);
-        flex: 0 0 auto;
-        font-family: "JetBrains Mono", monospace;
-        font-size: 0.62rem;
-        padding: 0.4rem 0.55rem;
-        white-space: nowrap;
+        font-size: 0.78rem;
+        line-height: 1.5;
+        margin-top: 0.65rem;
       }
-      .architecture-node.primary {
+      .idetect-mobile-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+      .idetect-mobile-item {
+        align-items: center;
+        display: flex;
+        gap: 1.25rem;
+        min-width: 0;
+      }
+      .idetect-phone-button {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 1.4rem;
+        flex: 0 0 38%;
+        max-width: 200px;
+        padding: 0.5rem;
+      }
+      .idetect-mobile-copy strong {
+        color: var(--text);
+        display: block;
+        font-family: "Exo 2", sans-serif;
+        font-size: 1rem;
+        font-weight: 300;
+        margin-bottom: 0.4rem;
+      }
+      .idetect-architecture-flow {
+        align-items: center;
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: minmax(0, 1.5fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+      }
+      .idetect-architecture-clients {
+        display: grid;
+        gap: 0.75rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .idetect-architecture-node {
+        background: var(--surface);
+        border: 1px solid var(--border-hi);
+        border-radius: var(--r-sm);
+        color: var(--text-muted);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.75rem;
+        padding: 0.75rem;
+        text-align: center;
+      }
+      .idetect-architecture-node.primary {
         border-color: var(--blue);
         color: var(--blue-bright);
       }
-      .architecture-arrow {
-        color: var(--text-dim);
+      .idetect-architecture-arrow {
+        color: var(--blue);
         font-family: "JetBrains Mono", monospace;
-        font-size: 0.7rem;
-        line-height: 1;
-        text-align: center;
+        font-size: 1.25rem;
+      }
+      .idetect-architecture-support {
+        display: flex;
+        gap: 0.75rem;
+        justify-content: center;
+        margin-top: 1rem;
       }
       .proj-tags {
         display: flex;
@@ -848,6 +876,9 @@
         margin-top: 1rem;
         padding-top: 1rem;
         border-top: 1px solid var(--border);
+      }
+      .project-featured > .proj-links {
+        margin-top: 0;
       }
       .proj-link {
         display: inline-flex;
@@ -1233,15 +1264,6 @@
         .projects-grid {
           grid-template-columns: 1fr;
         }
-        .project-featured-header {
-          flex-direction: column;
-          gap: 0.75rem;
-        }
-        .project-facts,
-        .project-featured-panels,
-        .project-screens {
-          grid-template-columns: 1fr;
-        }
         .resume-box {
           flex-direction: column;
           align-items: flex-start;
@@ -1257,6 +1279,36 @@
         .resume-actions .btn {
           width: 100%;
           justify-content: center;
+        }
+      }
+
+      @media (max-width: 799px) {
+        .project-card.project-featured {
+          padding: 20px;
+        }
+        .idetect-facts,
+        .idetect-gallery,
+        .idetect-mobile-grid,
+        .idetect-architecture-clients {
+          grid-template-columns: 1fr;
+        }
+        .idetect-mobile-item {
+          gap: 1rem;
+        }
+        .idetect-architecture-flow {
+          display: flex;
+          flex-direction: column;
+        }
+        .idetect-architecture-clients,
+        .idetect-architecture-support {
+          width: 100%;
+        }
+        .idetect-architecture-support {
+          display: grid;
+          grid-template-columns: 1fr;
+        }
+        .idetect-architecture-arrow {
+          transform: rotate(90deg);
         }
       }
 
@@ -1487,80 +1539,150 @@
       </p>
 
       <article class="project-card project-featured" aria-labelledby="idetect-title">
-        <div class="project-featured-header">
-          <div>
-            <div class="proj-role">Featured full-stack case study</div>
-            <h3 class="proj-title" id="idetect-title">iDETECT</h3>
-            <p class="proj-desc">
-              A mobile-based discount identity validation system for business
-              establishments in Valenzuela City. Features a 5-portal
-              architecture &mdash; OCR scanner client app, 3 admin dashboards,
-              and a beneficiary mobile app.
-            </p>
+        <div class="idetect-block">
+          <h3 class="proj-title" id="idetect-title">iDETECT</h3>
+          <p class="proj-desc">
+            A discount ID validation system for Senior Citizens and PWDs in
+            Valenzuela City: two Android apps and one web app with three
+            role-based portals.
+          </p>
+          <p class="idetect-disclaimer">
+            Built as an academic capstone requirement; not government-backed
+            or officially deployed.
+          </p>
+        </div>
+
+        <div class="idetect-block idetect-facts">
+          <div class="idetect-fact">
+            <h4>Problem</h4>
+            <p>Establishment staff need help checking discount IDs, and beneficiaries need a way to see their status and report problems.</p>
           </div>
-          <span class="project-status">Beta</span>
+          <div class="idetect-fact">
+            <h4>My role</h4>
+            <p>[MY ROLE]</p>
+          </div>
         </div>
 
-        <div class="proj-tags">
-          <span class="proj-tag">Flutter</span>
-          <span class="proj-tag">React.js</span>
-          <span class="proj-tag">Express.js</span>
-          <span class="proj-tag">PostgreSQL</span>
-          <span class="proj-tag">Tesseract OCR</span>
-          <span class="proj-tag">Firebase</span>
-        </div>
-
-        <div class="project-facts">
-          <section class="project-detail-panel" aria-labelledby="idetect-problem">
-            <h4 class="project-panel-title" id="idetect-problem">Problem</h4>
-            <p>Validate discount identities across multiple portals.</p>
-          </section>
-          <section class="project-detail-panel" aria-labelledby="idetect-role">
-            <h4 class="project-panel-title" id="idetect-role">My role</h4>
-            <p>Connected the interfaces, services, data, and OCR workflow.</p>
-          </section>
-        </div>
-
-        <div class="project-featured-panels">
-          <section class="project-detail-panel" aria-labelledby="idetect-architecture-title">
-            <h4 class="project-panel-title" id="idetect-architecture-title">Architecture</h4>
-            <div class="architecture" role="img" aria-label="Flutter and React clients connect to an Express API, with PostgreSQL, OCR, and Firebase services.">
-              <div class="architecture-layer">
-                <span class="architecture-node primary">Flutter / React</span>
-              </div>
-              <span class="architecture-arrow" aria-hidden="true">&darr;</span>
-              <div class="architecture-layer">
-                <span class="architecture-node primary">Express API</span>
-              </div>
-              <span class="architecture-arrow" aria-hidden="true">&darr;</span>
-              <div class="architecture-services">
-                <span class="architecture-node">PostgreSQL</span>
-                <span class="architecture-node">OCR / Firebase</span>
-              </div>
-            </div>
-          </section>
-
-          <section class="project-detail-panel" aria-labelledby="idetect-screens-title">
-            <h4 class="project-panel-title" id="idetect-screens-title">Key screens</h4>
-            <div class="project-screens">
-              <figure class="project-screen">
+        <div class="idetect-block">
+          <h4 class="idetect-block-title">Web App</h4>
+          <button
+            class="idetect-image-button idetect-web-landing"
+            type="button"
+            aria-label="View iDETECT web landing page"
+          >
+            <img
+              src="images/web-landing.png"
+              alt="iDETECT web landing page"
+              loading="lazy"
+            />
+          </button>
+          <div class="idetect-gallery">
+            <figure>
+              <button
+                class="idetect-image-button"
+                type="button"
+                aria-label="View iDETECT BPLO portal"
+              >
                 <img
-                  src="images/idetect-1.png"
-                  alt="iDETECT staff portal sign-in screen"
+                  src="images/web-bplo.png"
+                  alt="iDETECT BPLO portal"
                   loading="lazy"
                 />
-                <figcaption>Staff portal sign-in</figcaption>
-              </figure>
-              <figure class="project-screen">
+              </button>
+              <figcaption>BPLO: manages establishment accounts and reviews refusal disputes</figcaption>
+            </figure>
+            <figure>
+              <button
+                class="idetect-image-button"
+                type="button"
+                aria-label="View iDETECT OSCA portal"
+              >
                 <img
-                  src="images/idetect-2.png"
-                  alt="iDETECT BPLO portal dashboard"
+                  src="images/web-osca.png"
+                  alt="iDETECT OSCA portal"
                   loading="lazy"
                 />
-                <figcaption>BPLO portal dashboard</figcaption>
-              </figure>
+              </button>
+              <figcaption>OSCA: manages Senior Citizen records, flags and disputes</figcaption>
+            </figure>
+            <figure>
+              <button
+                class="idetect-image-button"
+                type="button"
+                aria-label="View iDETECT PDAO portal"
+              >
+                <img
+                  src="images/web-pdao.png"
+                  alt="iDETECT PDAO portal"
+                  loading="lazy"
+                />
+              </button>
+              <figcaption>PDAO: manages PWD records, flags and disputes</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="idetect-block">
+          <h4 class="idetect-block-title">Mobile Apps</h4>
+          <div class="idetect-mobile-grid">
+            <div class="idetect-mobile-item">
+              <button
+                class="idetect-image-button idetect-phone-button"
+                type="button"
+                aria-label="View iDETECT client app screenshot"
+              >
+                <img
+                  src="images/app-client.png"
+                  alt="iDETECT client app screenshot"
+                  loading="lazy"
+                />
+              </button>
+              <p class="idetect-mobile-copy">
+                <strong>Client app:</strong>
+                staff scan an ID and get Valid, Suspicious, Invalid or Manual
+                Review
+              </p>
             </div>
-          </section>
+            <div class="idetect-mobile-item">
+              <button
+                class="idetect-image-button idetect-phone-button"
+                type="button"
+                aria-label="View iDETECT beneficiary app screenshot"
+              >
+                <img
+                  src="images/app-bene.png"
+                  alt="iDETECT beneficiary app screenshot"
+                  loading="lazy"
+                />
+              </button>
+              <p class="idetect-mobile-copy">
+                <strong>Beneficiary app:</strong>
+                check credential status, get alerts and file disputes
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="idetect-block">
+          <h4 class="idetect-block-title">Architecture</h4>
+          <div
+            class="idetect-architecture-flow"
+            role="img"
+            aria-label="Flutter apps and React web app connect to an Express API, then PostgreSQL. Tesseract OCR and Firebase are supporting services."
+          >
+            <div class="idetect-architecture-clients">
+              <span class="idetect-architecture-node primary">Flutter apps</span>
+              <span class="idetect-architecture-node primary">React web app</span>
+            </div>
+            <span class="idetect-architecture-arrow" aria-hidden="true">&rarr;</span>
+            <span class="idetect-architecture-node primary">Express API</span>
+            <span class="idetect-architecture-arrow" aria-hidden="true">&rarr;</span>
+            <span class="idetect-architecture-node primary">PostgreSQL</span>
+          </div>
+          <div class="idetect-architecture-support" role="group" aria-label="Supporting services">
+            <span class="idetect-architecture-node">Tesseract OCR</span>
+            <span class="idetect-architecture-node">Firebase</span>
+          </div>
         </div>
 
         <div class="proj-links">
@@ -1804,6 +1926,25 @@
         Online courses and certifications I've earned — and am still adding to.
       </p>
       <div class="certs-grid stagger">
+        <button
+          type="button"
+          class="cert-card"
+          data-cert="images/lfs101-introduction-to-linux.png"
+        >
+          <span class="cert-thumb">
+            <img
+              src="images/lfs101-introduction-to-linux.png"
+              alt="Introduction to Linux (LFS101)"
+              loading="lazy"
+            />
+          </span>
+          <span class="cert-info">
+            <span class="cert-name">Introduction to Linux (LFS101)</span>
+            <span class="cert-issuer">The Linux Foundation Education</span>
+            <span class="cert-year">2026</span>
+          </span>
+        </button>
+
         <button
           type="button"
           class="cert-card"
@@ -2176,15 +2317,29 @@
       const certModalBackdrop = certModal.querySelector(".cert-modal-backdrop");
       let lastFocusedElement;
 
+      function openCertModal(src, alt) {
+        lastFocusedElement = document.activeElement;
+        certModalImg.src = src;
+        certModalImg.alt = alt;
+        certModal.classList.add("open");
+        certModal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        certModalClose.focus();
+      }
+
       document.querySelectorAll(".cert-card[data-cert]").forEach((card) => {
         card.addEventListener("click", () => {
-          lastFocusedElement = document.activeElement;
-          certModalImg.src = card.dataset.cert;
-          certModalImg.alt = card.querySelector(".cert-name").textContent.trim();
-          certModal.classList.add("open");
-          certModal.setAttribute("aria-hidden", "false");
-          document.body.style.overflow = "hidden";
-          certModalClose.focus();
+          openCertModal(
+            card.dataset.cert,
+            card.querySelector(".cert-name").textContent.trim(),
+          );
+        });
+      });
+
+      document.querySelectorAll(".idetect-image-button").forEach((button) => {
+        button.addEventListener("click", () => {
+          const image = button.querySelector("img");
+          openCertModal(image.src, image.alt);
         });
       });
 
