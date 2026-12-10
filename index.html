@@ -322,6 +322,28 @@
         pointer-events: none;
       }
 
+      .hero-signature {
+        position: absolute;
+        z-index: 0;
+        top: 50%;
+        right: -4.5rem;
+        width: clamp(24rem, 42vw, 39rem);
+        height: auto;
+        opacity: 0.32;
+        pointer-events: none;
+        transform: translateY(-50%);
+      }
+      .hero-signature path {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        animation: hero-signature-draw 2s ease-in-out forwards;
+      }
+      @keyframes hero-signature-draw {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+
       .hero-content {
         position: relative;
         z-index: 1;
@@ -1099,6 +1121,10 @@
         html {
           scroll-behavior: auto;
         }
+        .hero-signature path {
+          animation: none;
+          stroke-dashoffset: 0;
+        }
         *,
         *::before,
         *::after {
@@ -1188,6 +1214,12 @@
 
       /* ===== RESPONSIVE ===== */
       @media (max-width: 800px) {
+        .hero-signature {
+          right: -2rem;
+          width: min(92vw, 30rem);
+          opacity: 0.12;
+        }
+
         nav {
           padding: 1.1rem 1.25rem;
         }
@@ -1370,6 +1402,22 @@
     <main id="main-content">
     <!-- ===== HERO ===== -->
     <section id="hero">
+      <svg
+        class="hero-signature"
+        viewBox="0 0 1391 1511"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path pathLength="1" d="M592.456 202.581C591.105 54.9171 578.35 5.19627 544.456 7.58085M40.4562 843.581C193.956 908.081 521.456 600.581 521.456 600.581" stroke-width="15" stroke-linecap="round" stroke="#5B8DEE"/>
+        <path pathLength="1" d="M544.456 7.58078C341.456 12.5808 -119.044 731.081 40.4562 843.581" stroke-width="15" stroke-linecap="round" stroke="#5B8DEE"/>
+        <path pathLength="1" d="M375.456 949.201C289.759 992.487 183.013 1057.94 158.456 968.733" stroke-width="15" stroke-linecap="round" stroke="#5B8DEE"/>
+        <path pathLength="1" d="M158.456 969.081C198.456 615.081 940.456 191.081 1042.46 336.081" stroke-width="15" stroke-linecap="round" stroke="#5B8DEE"/>
+        <path pathLength="1" d="M1042.46 336.081C1181.46 546.081 503.956 1444.08 315.456 1499.58" stroke-width="15" stroke-linecap="round" stroke="#5B8DEE"/>
+        <path pathLength="1" d="M315.456 1499.58C146.956 1556.08 746.956 800.581 1382.96 437.581" stroke-width="15" stroke-linecap="round" stroke="#5B8DEE"/>
+        <path pathLength="1" d="M522.956 602.581C583.956 566.081 568.667 967.962 597.956 1202.08" stroke-width="15" stroke-linecap="round" stroke="#5B8DEE"/>
+      </svg>
       <div class="hero-content">
         <div class="hero-badge">BS Information Technology · Fourth Year</div>
 
