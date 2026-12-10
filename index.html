@@ -13,13 +13,21 @@
     />
     <meta name="author" content="Carlo De los Reyes" />
     <meta name="theme-color" content="#0d0e1a" />
+    <link rel="canonical" href="https://carlodelreyportfolio.vercel.app/" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Carlo De los Reyes — Full-Stack Developer Portfolio" />
     <meta
       property="og:description"
       content="Explore Carlo De los Reyes' full-stack projects, technical skills, and software development work."
     />
-    <meta property="og:image" content="images/IdPic.jpg" />
+    <meta property="og:url" content="https://carlodelreyportfolio.vercel.app/" />
+    <meta
+      property="og:image"
+      content="https://carlodelreyportfolio.vercel.app/images/og.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <title>Carlo De los Reyes — Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -309,6 +317,7 @@
         padding-left: max(2rem, calc((100vw - 1100px) / 2 + 2rem));
         padding-right: max(2rem, calc((100vw - 1100px) / 2 + 2rem));
         position: relative;
+        overflow-x: clip;
       }
 
       #hero::before {
@@ -869,23 +878,26 @@
 
       /* ===== CERTIFICATES ===== */
       .certs-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-        gap: 1.1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        max-width: 860px;
       }
 
       .cert-card {
         background: var(--card);
         border: 1px solid var(--border);
         border-radius: var(--r);
-        overflow: hidden;
+        align-items: center;
         display: flex;
-        flex-direction: column;
+        flex-direction: row;
+        gap: 1rem;
         width: 100%;
         color: inherit;
         font: inherit;
         text-align: left;
         cursor: pointer;
+        padding: 0.6rem;
         transition:
           border-color 0.2s,
           transform 0.2s;
@@ -896,7 +908,9 @@
       }
 
       .cert-thumb {
-        width: 100%;
+        border-radius: var(--r-sm);
+        flex: 0 0 128px;
+        width: 128px;
         aspect-ratio: 16 / 9;
         overflow: hidden;
         background: #e8e8e8;
@@ -914,11 +928,14 @@
       }
 
       .cert-info {
-        padding: 1rem 1.2rem 1.2rem;
+        min-width: 0;
+        padding: 0.25rem 0.4rem;
         flex: 1;
-        display: flex;
-        flex-direction: column;
-        gap: 0.2rem;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: auto auto;
+        align-items: center;
+        gap: 0.1rem 0.75rem;
       }
 
       .cert-name {
@@ -927,18 +944,24 @@
         font-weight: 300;
         letter-spacing: -0.01em;
         line-height: 1.35;
+        grid-column: 1;
+        grid-row: 1;
+        overflow-wrap: anywhere;
       }
       .cert-issuer {
         font-size: 0.75rem;
         color: var(--text-muted);
-        margin-top: 0.15rem;
+        grid-column: 1;
+        grid-row: 2;
       }
       .cert-year {
         font-family: "JetBrains Mono", monospace;
         font-size: 0.65rem;
         color: var(--blue);
         letter-spacing: 0.08em;
-        margin-top: 0.5rem;
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        justify-self: end;
       }
 
       /* ===== CERT LIGHTBOX ===== */
@@ -1219,10 +1242,6 @@
         .project-screens {
           grid-template-columns: 1fr;
         }
-        .certs-grid {
-          grid-template-columns: 1fr;
-        }
-
         .resume-box {
           flex-direction: column;
           align-items: flex-start;
@@ -1270,6 +1289,25 @@
         }
         .case-study-grid {
           grid-template-columns: 1fr;
+        }
+
+        .cert-card {
+          gap: 0.6rem;
+          padding: 0.5rem;
+        }
+        .cert-thumb {
+          flex-basis: 88px;
+          width: 88px;
+        }
+        .cert-info {
+          column-gap: 0.45rem;
+          padding: 0;
+        }
+        .cert-name {
+          font-size: 0.8rem;
+        }
+        .cert-issuer {
+          font-size: 0.68rem;
         }
 
         .resume-box {
